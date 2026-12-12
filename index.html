@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="LOKVERSE — Own Your Style. Discover fashion, accessories, shoes, watches and home decor.">
+<title>LOKVERSE — Own Your Style</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#191919;--gold:#d7b45a;--gold2:#f0d58c;--text:#f7f3e9;--muted:#aaa49a;--line:#30291a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.topbar{background:#17130b;color:var(--gold2);text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.5px}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.tagline{font-size:9px;letter-spacing:2.7px;color:#c7b98f;margin-top:4px}
+.navlinks{display:flex;gap:22px;font-size:12px;color:#ddd}
+.navlinks a:hover{color:var(--gold)}.cartbtn,.goldbtn{border:0;background:linear-gradient(135deg,#f0d58c,#b88a2f);color:#15110a;padding:11px 16px;border-radius:3px;font-weight:800;cursor:pointer}
+.cartbtn{white-space:nowrap}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 10px}
+.hero{max-width:1180px;margin:28px auto 0;padding:0 22px}
+.hero-inner{min-height:390px;border:1px solid #3b301b;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 40%,#49381b 0%,#211a0e 25%,#111 56%,#0b0b0b 100%)}
+.hero-inner:after{content:"LV";position:absolute;right:7%;top:50%;transform:translateY(-50%);font-family:Georgia,serif;font-size:clamp(170px,29vw,360px);font-weight:bold;color:rgba(215,180,90,.09);letter-spacing:-20px}
+.hero-copy{position:relative;z-index:1;padding:52px;max-width:620px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:.98;margin:18px 0;color:#fff}
+h1 span{color:var(--gold)}
+.hero-copy p{color:#c7c0b1;line-height:1.7;max-width:430px;font-size:14px}
+.goldbtn{display:inline-block;margin-top:13px;padding:14px 21px;letter-spacing:.5px}
+.section{max-width:1180px;margin:60px auto;padding:0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase}
+h2{font-family:Georgia,serif;font-size:32px;margin:7px 0 0}
+.sub{color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:linear-gradient(145deg,#201b12,#111);border:1px solid var(--line);padding:19px 10px;text-align:center;border-radius:5px;cursor:pointer;transition:.2s}
+.cat:hover,.cat.active{border-color:var(--gold);transform:translateY(-3px)}
+.cat-icon{font-size:27px;margin-bottom:9px}.cat span{font-size:11px;letter-spacing:.4px}
+.toolbar{display:flex;gap:10px;align-items:center;margin:22px 0}
+.search{flex:1;min-width:0;background:#141414;border:1px solid #38312a;color:white;padding:13px 14px;border-radius:4px;outline:none}
+.search:focus{border-color:var(--gold)}
+select{background:#141414;color:#eee;border:1px solid #38312a;padding:13px;border-radius:4px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:var(--panel);border:1px solid #2a251c;border-radius:5px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-4px);border-color:#80652f}
+.product-art{height:185px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2c17,#17130d 65%);font-size:65px;position:relative}
+.product-art small{position:absolute;top:12px;left:12px;background:#d7b45a;color:#17110a;padding:5px 8px;font-size:9px;font-weight:bold;letter-spacing:1px}
+.product-info{padding:14px}.product-cat{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.product h3{font-size:14px;margin:7px 0;color:#f5f0e5}.price{color:var(--gold2);font-weight:bold;font-size:15px}
+.product-actions{display:flex;gap:7px;margin-top:13px}.smallbtn{flex:1;padding:10px 7px;border:1px solid #80652f;background:transparent;color:var(--gold2);font-size:10px;cursor:pointer;border-radius:3px}.smallbtn.primary{background:var(--gold);color:#17110a;border-color:var(--gold);font-weight:bold}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px dashed #51432b}
+.note{margin-top:16px;color:#9f988b;font-size:11px;line-height:1.6}
+.banner{background:linear-gradient(110deg,#20190c,#111);border:1px solid var(--line);padding:32px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.banner h2{color:var(--gold2)}.banner p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:35px 22px;color:#aaa}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{font-family:Georgia,serif;color:var(--gold);font-size:23px;letter-spacing:2px}
+.footer-small{font-size:11px;line-height:1.8;max-width:430px}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:25;background:#1fbd63;color:#07190e;border-radius:30px;padding:13px 17px;font-size:12px;font-weight:bold;box-shadow:0 5px 22px #0009}
+.cart-count{display:inline-flex;background:#17110a;color:#f4d88f;border-radius:20px;padding:2px 6px;margin-left:4px;font-size:10px}
+.toast{position:fixed;left:50%;bottom:75px;transform:translateX(-50%);background:#e7c66f;color:#15110a;padding:12px 17px;border-radius:4px;font-size:12px;display:none;z-index:40}
+@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.menu{display:block}.hero-inner{min-height:340px}.hero-copy{padding:35px}}
+@media(max-width:520px){.nav{padding:12px 15px}.brand{font-size:22px}.hero{padding:0 14px;margin-top:15px}.hero-inner{min-height:340px}.hero-copy{padding:25px 22px}.hero-inner:after{right:-5%;font-size:190px}.section{padding:0 14px;margin:43px auto}.section-head{align-items:start;flex-direction:column}h2{font-size:27px}.categories{gap:8px}.cat{padding:15px 5px}.cat span{font-size:10px}.toolbar{flex-direction:column;align-items:stretch}.products{gap:10px}.product-art{height:145px;font-size:53px}.product-info{padding:11px}.product h3{font-size:12px}.smallbtn{font-size:9px;padding:9px 4px}.banner{padding:22px;display:block}.banner .goldbtn{margin-top:8px}.float-wa{right:12px;bottom:12px}}
+</style>
+</head>
+<body>
+<div class="topbar">A NEW WAY TO OWN YOUR STYLE · WELCOME TO LOKVERSE</div>
+<header>
+  <nav class="nav">
+    <a href="#" aria-label="LOKVERSE home"><div class="brand">LOKVERSE<div class="tagline">OWN YOUR STYLE.</div></div></a>
+    <div class="navlinks"><a href="#categories">CATEGORIES</a><a href="#collection">COLLECTION</a><a href="#about">ABOUT</a></div>
+    <button class="cartbtn" onclick="showCart()">MY BAG <span class="cart-count" id="cartCount">0</span></button>
+    <button class="menu" onclick="document.getElementById('categories').scrollIntoView()">MENU</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-inner"><div class="hero-copy">
+   <div class="eyebrow">THE LOKVERSE EDIT</div>
+   <h1>Find your look.<br><span>Own your style.</span></h1>
+   <p>Explore everyday fashion, statement accessories and lifestyle finds — selected for your style.</p>
+   <a class="goldbtn" href="#collection">EXPLORE COLLECTION</a>
+ </div></div>
+</section>
+
+<section class="section" id="categories">
+ <div class="section-head"><div><div class="kicker">SHOP YOUR WAY</div><h2>Explore Categories</h2></div><div class="sub">Choose a category to browse</div></div>
+ <div class="categories" id="categoryList"></div>
+</section>
+
+<section class="section" id="collection">
+ <div class="section-head"><div><div class="kicker">CURATED FOR YOU</div><h2>Featured Collection</h2></div><div class="sub" id="resultCount">Sample products</div></div>
+ <div class="toolbar">
+   <input class="search" id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+   <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+ </div>
+ <div class="products" id="productGrid"></div>
+ <p class="note">Demo catalogue: sample product names, prices and illustrations are placeholders. Replace them only with products, images and details you are authorized to use. Confirm final price, availability, shipping and return terms with the supplier before accepting an order.</p>
+</section>
+
+<section class="section" id="about">
+ <div class="banner"><div><div class="kicker">YOUR STYLE, YOUR WORLD</div><h2>Welcome to LOKVERSE.</h2><p>Discover pieces that make everyday style feel like your own.</p></div><a class="goldbtn" href="#collection">SHOP THE EDIT</a></div>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+ <div><div class="footer-brand">LOKVERSE</div><div class="tagline">OWN YOUR STYLE.</div></div>
+ <div class="footer-small">An independent shopping concept. Product availability, pricing, delivery and returns are confirmed at the time of enquiry. For help, contact us through WhatsApp.</div>
+ <div class="footer-small">© <span id="year"></span> LOKVERSE. All rights reserved.</div>
+</div></footer>
+<a class="float-wa" href="#" onclick="openWhatsApp('Hi LOKVERSE! I have a general shopping enquiry.');return false;">WhatsApp Us</a>
+<div class="toast" id="toast"></div>
+
+<script>
+/* IMPORTANT: Replace with your WhatsApp number including country code, digits only.
+   Example India: 91 followed by your 10-digit mobile number. */
+const WHATSAPP_NUMBER = "YOUR_WHATSAPP_NUMBER";
+
+const categories = [
+  {name:"Men's Fashion",icon:"🧥"},
+  {name:"Accessories",icon:"👜"},
+  {name:"Women's Fashion",icon:"👗"},
+  {name:"Shoes",icon:"👟"},
+  {name:"Home Decor",icon:"🏠"},
+  {name:"Watches",icon:"⌚"}
+];
+
+/* Edit these sample products or replace them with authorized catalogue items.
+   Use a real confirmed price; don't advertise an unverified price. */
+const products = [
+ {id:1,name:"Classic Everyday Watch",category:"Watches",price:599,icon:"⌚",tag:"FEATURED"},
+ {id:2,name:"Minimal Crossbody Bag",category:"Accessories",price:449,icon:"👜",tag:"POPULAR"},
+ {id:3,name:"Casual Streetwear Tee",category:"Men's Fashion",price:399,icon:"👕",tag:"NEW"},
+ {id:4,name:"Everyday Comfort Sneakers",category:"Shoes",price:899,icon:"👟",tag:"TRENDING"},
+ {id:5,name:"Elegant Women's Top",category:"Women's Fashion",price:499,icon:"👚",tag:"NEW"},
+ {id:6,name:"Modern Table Decor",category:"Home Decor",price:349,icon:"🏺",tag:"PICK"},
+ {id:7,name:"Minimal Bracelet Set",category:"Accessories",price:299,icon:"📿",tag:"POPULAR"},
+ {id:8,name:"Classic Casual Shirt",category:"Men's Fashion",price:699,icon:"👔",tag:"FEATURED"}
+];
+
+let activeCategory = "All";
+let cart = [];
+
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2300)}
+function renderCategories(){
+ const el=document.getElementById("categoryList");
+ el.innerHTML=`<button class="cat ${activeCategory==="All"?"active":""}" onclick="filterCategory('All')"><div class="cat-icon">✦</div><span>All Products</span></button>`+
+ categories.map(c=>`<button class="cat ${activeCategory===c.name?"active":""}" onclick="filterCategory('${c.name.replace(/'/g,"\\'")}')"><div class="cat-icon">${c.icon}</div><span>${c.name}</span></button>`).join("");
+}
+function renderProducts(){
+ let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&
+ (p.name+" "+p.category).toLowerCase().includes(document.getElementById("searchInput").value.toLowerCase()));
+ const sort=document.getElementById("sortSelect").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("resultCount").textContent=list.length+" items";
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product"><div class="product-art"><small>${p.tag}</small>${p.icon}</div>
+ <div class="product-info"><div class="product-cat">${p.category}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div>
+ <div class="product-actions"><button class="smallbtn" onclick="addToCart(${p.id})">ADD TO BAG</button><button class="smallbtn primary" onclick="enquire(${p.id})">ENQUIRE</button></div></div></article>`).join(""):`<div class="empty">No products found. Try another search or category.</div>`;
+}
+function filterCategory(name){activeCategory=name;renderCategories();renderProducts();document.getElementById("collection").scrollIntoView({behavior:"smooth"})}
+function addToCart(id){const p=products.find(x=>x.id===id);cart.push(p);document.getElementById("cartCount").textContent=cart.length;toast(p.name+" added to your bag")}
+function showCart(){
+ if(!cart.length){toast("Your bag is empty.");return}
+ const lines=cart.map((p,i)=>(i+1)+". "+p.name+" — "+money(p.price)).join("\n");
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ openWhatsApp("Hi LOKVERSE! I want to enquire about these items:\n"+lines+"\nEstimated total: "+money(total)+"\nPlease confirm availability, final price and delivery details.");
+}
+function enquire(id){const p=products.find(x=>x.id===id);openWhatsApp("Hi LOKVERSE! I am interested in:\n"+p.name+"\nDisplayed sample price: "+money(p.price)+"\nPlease confirm current availability, final price and delivery details.")}
+function openWhatsApp(message){
+ if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){toast("Add your WhatsApp number in the website code first.");return}
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+}
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("sortSelect").addEventListener("change",renderProducts);
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCategories();renderProducts();
+</script>
+</body>
+</html>
